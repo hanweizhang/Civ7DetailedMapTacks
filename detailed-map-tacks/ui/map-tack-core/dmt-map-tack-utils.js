@@ -150,15 +150,9 @@ class MapTackUtilsSingleton {
     isCityCenter(type) {
         return GameInfo.Buildings.lookup(type)?.CityCenterPriority > 0;
     }
-    canBeBuiltOver(type) {
-        const classType = this.getConstructibleClassType(type);
-        if (classType == ConstructibleClassType.WONDER) {
-            return false;
-        } else if (classType == ConstructibleClassType.IMPROVEMENT) {
-            return true;
-        } else {
-            return !this.isAgeless(type) && this.isObsolete(type);
-        }
+    isOverbuildable(type, district) {
+        const overbuildableTypes = district?.getOverbuildableConstructibleTypes();
+        return overbuildableTypes?.includes(Database.makeHash(type)) ?? false;
     }
     hasConstructible(constructible) {
         // Check map tacks.
@@ -319,7 +313,11 @@ class MapTackUtilsSingleton {
                     // If there's already a wonder, this plot will only have this constructible
                     details["constructibles"].push(constructible.type);
                 } else if (constructible.classType == ConstructibleClassType.BUILDING) {
-                    buildingSet.add(constructible.type);
+                    // Allow the Palace to match City Hall tacks.
+                    buildingSet.add(
+                        constructible.type == "BUILDING_PALACE" ? "BUILDING_CITY_HALL" :
+                        constructible.type
+                    );
                 } else if (constructible.classType == ConstructibleClassType.IMPROVEMENT) {
                     if (!canOverrideImprovement) {
                         // Only add improvement if map tack will not override improvement.
@@ -538,7 +536,7 @@ class MapTackUtilsSingleton {
         if (constructibles) {
             const validConstructibles = constructibles.filter(c => {
                 // Only need to consider non-obsolete buildings for quarter type calculation.
-                return this.getConstructibleClassType(c) == ConstructibleClassType.BUILDING && !this.canBeBuiltOver(c);
+                return this.getConstructibleClassType(c) == ConstructibleClassType.BUILDING && !this.isObsolete(c);
             });
             const hasGenericUniqueQuarter = validConstructibles.some(c => MapTackGenerics.isGenericUniqueQuarter(c));
             if (validConstructibles.length >= 2) {

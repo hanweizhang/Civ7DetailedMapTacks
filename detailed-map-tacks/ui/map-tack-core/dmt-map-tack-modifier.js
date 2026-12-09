@@ -107,16 +107,16 @@ class MapTackModifierSingleton {
     }
     cacheAdjacencyModifiers() { // EFFECT_CITY_ACTIVATE_CONSTRUCTIBLE_ADJACENCY
         this.adjacencyModifiers = {};
-        for (const [modifierId, modifierObject] of Object.entries(this.modifiers)) {
-            if (modifierObject.effect != "EFFECT_CITY_ACTIVATE_CONSTRUCTIBLE_ADJACENCY") {
+        for (const [modId, modObject] of Object.entries(this.modifiers)) {
+            if (modObject.effect != "EFFECT_CITY_ACTIVATE_CONSTRUCTIBLE_ADJACENCY") {
                 continue;
             }
-            const args = modifierObject.args;
-            for (const arg of args) {
+            for (const arg of modObject.args) {
                 if (arg.name == "ConstructibleAdjacency") {
-                    const values = arg.value?.split(", ") || []; // e.g. INTERLACUSTRINE_MOD_LAKE_ADJACENCY_BONUS_GOLD
+                    const values = arg.value?.split(", ") || []; // e.g. AltarRiverHappiness
                     for (const value of values) {
-                        this.adjacencyModifiers[value] = modifierId;
+                        this.adjacencyModifiers[value] ??= [];
+                        this.adjacencyModifiers[value].push(modId);
                     }
                 }
             }
@@ -182,8 +182,8 @@ class MapTackModifierSingleton {
         }
     }
     isAdjacencyUnlocked(adjacencyId) {
-        const modifierId = this.adjacencyModifiers[adjacencyId];
-        return this.isModifierActive(modifierId);
+        const modifiers = this.adjacencyModifiers[adjacencyId] ?? [];
+        return modifiers.findIndex(id => this.isModifierActive(id)) != -1;
     }
     getFlatAmountYield(adjacencyId) {
         const flatAmountObj = this.flatAmountModifiers[adjacencyId];
