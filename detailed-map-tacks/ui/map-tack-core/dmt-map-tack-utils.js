@@ -300,6 +300,9 @@ class MapTackUtilsSingleton {
             }
             // Owner
             details["owner"] = Players.get(GameplayMap.getOwner(x, y));
+            // Settlement
+            const cityId = GameplayMap.getOwningCityFromXY(x, y);
+            details["city"] = cityId ? Cities.get(cityId) : null;
             // Constructibles
             details["constructibles"] = [];
             const canOverrideImprovement = validMapTacks.some(m =>

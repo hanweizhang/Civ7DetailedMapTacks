@@ -96,12 +96,13 @@ class MapTackYieldSingleton {
         return bonusYields;
     }
     getAdjacencyYields(x, y, type) {
+        const plotDetails = MapTackUtils.getRealizedPlotDetails(x, y);
         const adjacencyYields = [];
         const adjacencies = [...(this.constructibleAdjacencies[type] || []), ...this.getWildcardAdjacency(x, y, type)];
         let adjacentPlotDetails;
         for (const adjacency of adjacencies) {
             if (adjacency.requiresActivation) {
-                if (!MapTackModifier.isAdjacencyUnlocked(adjacency.id)) {
+                if (!MapTackModifier.isAdjacencyUnlocked(adjacency.id, { plotDetails })) {
                     continue;
                 }
             }

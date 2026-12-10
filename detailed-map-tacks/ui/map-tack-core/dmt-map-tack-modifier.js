@@ -181,9 +181,9 @@ class MapTackModifierSingleton {
             }
         }
     }
-    isAdjacencyUnlocked(adjacencyId) {
+    isAdjacencyUnlocked(adjacencyId, args) {
         const modifiers = this.adjacencyModifiers[adjacencyId] ?? [];
-        return modifiers.findIndex(id => this.isModifierActive(id)) != -1;
+        return modifiers.findIndex(id => this.isModifierActive(id, args)) != -1;
     }
     getFlatAmountYield(adjacencyId) {
         const flatAmountObj = this.flatAmountModifiers[adjacencyId];
