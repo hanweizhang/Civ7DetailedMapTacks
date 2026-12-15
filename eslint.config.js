@@ -22,6 +22,7 @@ export default [
             globals: {
                 ...globals.browser,
                 Camera: "readonly",
+                Cities: "readonly",
                 Color: "readonly",
                 Component: "readonly",
                 Configuration: "readonly",
