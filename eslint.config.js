@@ -54,6 +54,7 @@ export default [
                 ResourceTypes: "readonly",
                 RevealedStates: "readonly",
                 RiverTypes: "readonly",
+                SyncreticChoiceTypes: "readonly",
                 UI: "readonly",
                 UIHTMLCursorTypes: "readonly",
                 Units: "readonly",
