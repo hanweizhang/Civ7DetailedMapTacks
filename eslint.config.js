@@ -11,6 +11,7 @@ export default [
                 {
                     "varsIgnorePattern": "^_",
                     "argsIgnorePattern": "^_",
+                    "caughtErrorsIgnorePattern": "^_",
                 }
             ],
             "no-undef": "error",
@@ -43,6 +44,7 @@ export default [
                 Input: "readonly",
                 InputActionStatuses: "readonly",
                 InputContext: "readonly",
+                InputNavigationAction: "readonly",
                 Loading: "readonly",
                 Locale: "readonly",
                 MapConstructibles: "readonly",
