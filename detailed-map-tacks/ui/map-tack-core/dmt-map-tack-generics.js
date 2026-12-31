@@ -189,12 +189,20 @@ class MapTackGenericsSingleton {
                 }
             }
         }
-        // Generic warehouse tack (all ages included).
+        // City center tack.
+        this.matchingCache["BUILDING_CITY_HALL"] = [
+            "BUILDING_CITY_HALL",
+            "BUILDING_PALACE",
+        ];
+        // Warehouse tack.
         this.matchingCache["DMT_BUILDING_WAREHOUSE"] =
             GameInfo.TypeTags.filter(e => e.Tag == "WAREHOUSE").map(e => e.Type);
     }
     isGenericMapTack(type) {
         return this.genericMapTacks.has(type);
+    }
+    isGenericCityCenter(type) {
+        return type == "BUILDING_CITY_HALL";
     }
     isGenericUniqueQuarter(type) {
         return type == "DMT_BUILDING_UNIQUE_QUARTER";

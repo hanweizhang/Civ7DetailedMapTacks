@@ -316,11 +316,7 @@ class MapTackUtilsSingleton {
                     // If there's already a wonder, this plot will only have this constructible
                     details["constructibles"].push(constructible.type);
                 } else if (constructible.classType == ConstructibleClassType.BUILDING) {
-                    // Allow the Palace to match City Hall tacks.
-                    buildingSet.add(
-                        constructible.type == "BUILDING_PALACE" ? "BUILDING_CITY_HALL" :
-                        constructible.type
-                    );
+                    buildingSet.add(constructible.type);
                 } else if (constructible.classType == ConstructibleClassType.IMPROVEMENT) {
                     if (!canOverrideImprovement) {
                         // Only add improvement if map tack will not override improvement.
@@ -343,6 +339,11 @@ class MapTackUtilsSingleton {
                                     }
                                     continue;
                                 }
+                            }
+                            if (MapTackGenerics.isGenericCityCenter(mapTack.type)) {
+                                // Don't count the tack if either building exists.
+                                if (buildingSet.has("BUILDING_CITY_HALL")) continue;
+                                if (buildingSet.has("BUILDING_PALACE")) continue;
                             }
                             buildingSet.add(mapTack.type);
                         }

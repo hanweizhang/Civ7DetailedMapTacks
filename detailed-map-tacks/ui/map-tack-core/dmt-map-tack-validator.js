@@ -124,6 +124,10 @@ class MapTackValidatorSingleton {
         const existingConstructibles = plotDetails["constructibles"]
             .filter(c => !MapTackUtils.isOverbuildable(c, district) && !MapTackUtils.isSlotless(c));
         const uniqueTypesUnderCheck = new Set([type, ...newMapTacks, ...existingConstructibles]);
+        if (uniqueTypesUnderCheck.has("BUILDING_PALACE")) {
+            // The Palace + generic City Center tack only counts as one.
+            uniqueTypesUnderCheck.delete("BUILDING_CITY_HALL");
+        }
         // 1. Max number of map tacks per plot check.
         if (uniqueTypesUnderCheck.size > MAX_COUNT_PER_PLOT) {
             isValid = isValid && false;
