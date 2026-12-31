@@ -43,49 +43,46 @@ class MapTackChangeProcessorSingleton {
         }
     }
     onConstructibleAdded(data) {
-        const mapTackData = {
-            x: data.location.x,
-            y: data.location.y,
-            type: GameInfo.Constructibles.lookup(data.constructibleType)?.ConstructibleType
-        };
+        const x = data.location.x;
+        const y = data.location.y;
+        const builtType = GameInfo.Constructibles
+            .lookup(data.constructibleType)?.ConstructibleType;
+        const type = this.getMatchingMapTackType(x, y, builtType);
+        const mapTackData = { x, y, type };
         MapTackStore.removeMapTack(mapTackData);
-        this.clearFulfilledGenericMapTack(data.location.x, data.location.y, mapTackData.type);
-        this.onPlotDetailsUpdated(data.location.x, data.location.y);
+        this.onPlotDetailsUpdated(x, y);
         if (MapTackUtils.isCityCenter(mapTackData.type)) {
             engine.trigger("CityCenterMapTackUpdated");
         }
     }
-
-    clearFulfilledGenericMapTack(x, y, builtType) {
-        if (!builtType || MapTackUtils.isSlotless(builtType)) {
-            return;
-        }
-        const genericTacks = MapTackStore.retrieveMapTacks(x, y)
-            .filter(tack => MapTackGenerics.isGenericMapTack(tack.type) && !GameInfo.Constructibles.lookup(tack.type));
-        if (genericTacks.length === 0) {
-            return;
-        }
-        let finished = null;
-        let finishedSize = Infinity;
-        for (const tack of genericTacks) {
-            const members = MapTackGenerics.getFulfillingConstructibles(tack.type);
-            if (!members.has(builtType)) {
-                continue;
-            }
+    getMatchingMapTackType(x, y, builtType) {
+        if (!builtType || MapTackUtils.isSlotless(builtType)) return builtType;
+        // get all tacks present
+        const tacks = MapTackStore.retrieveMapTacks(x, y);
+        // find the most specific matching tack type
+        let type = builtType;  // default to exact matching
+        let typeSet;  // best-matching set so far
+        for (const tack of tacks) {
+            // always match exact tack if possible
+            if (tack.type == builtType) return builtType;
+            // otherwise, only consider generics
+            if (!MapTackGenerics.isGenericMapTack(tack.type)) continue;
+            // get the matching constructibles
+            const valid = MapTackGenerics.getFulfillingConstructibles(tack.type);
             if (MapTackGenerics.isGenericUniqueQuarter(tack.type)) {
-                const present = new Set(MapTackUtils.getConstructiblesAtPlot(x, y).map(c => c.type));
-                if (![...members].every(type => present.has(type))) {
-                    continue;
-                }
+                // special case: Unique Quarter tack
+                const plot = MapTackUtils.getConstructiblesAtPlot(x, y);
+                // only match if all required buildings are present
+                if ([...valid].some(type => !plot.some(c => c.type == type))) continue;
+                return tack.type;
             }
-            if (members.size < finishedSize) {
-                finished = tack;
-                finishedSize = members.size;
-            }
+            if (typeSet && typeSet.size <= valid.size) continue;  // more specific match
+            if (!valid.has(builtType)) continue;  // not a match
+            // found a matching generic
+            type = tack.type;
+            typeSet = valid;
         }
-        if (finished) {
-            MapTackStore.removeMapTack({ x, y, type: finished.type });
-        }
+        return type;
     }
     onConstructibleRemoved(data) {
         this.onPlotDetailsUpdated(data.location.x, data.location.y);

@@ -282,7 +282,11 @@ class MapTackChooser extends Panel {
         // Unique improvements
         for (const e of GameInfo.Improvements) {
             if (e.TraitType) {
-                if (TraitModifier.isTraitActive(e.TraitType)) {
+                const active = TraitModifier.isTraitActive(e.TraitType) ||
+                    TraitModifier.isSyncreticChoiceActive(
+                        e.TraitType,
+                        SyncreticChoiceTypes.SYNCRETIC_CHOICE_INFRASTRUCTURE);
+                if (active) {
                     this.uniqueImprovementDefs.push(GameInfo.Constructibles.lookup(e.ConstructibleType));
                 }
                 if (e.TraitType != "TRAIT_LEADER_MINOR_CIV") {

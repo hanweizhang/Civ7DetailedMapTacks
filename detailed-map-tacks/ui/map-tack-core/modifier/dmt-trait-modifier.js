@@ -9,52 +9,66 @@ class TraitModifierSingleton {
         }
         return TraitModifierSingleton.singletonInstance;
     }
+    leaderTraits = new Set();
+    civilizationTraits = new Set();
+    modifiers = new Set();
+    syncreticTraits = new Set();
+    syncreticChoice = SyncreticChoiceTypes.NO_SYNCRETIC_CHOICE;
     constructor() {
-        this.leaderTraits = [];
-        this.civilizationTraits = [];
-        this.modifiers = [];
-
         engine.whenReady.then(() => { this.onReady(); });
     }
     onReady() {
         this.cacheData();
     }
     cacheData() {
-        this.leaderTraits = [];
-        this.civilizationTraits = [];
-        this.modifiers = [];
         // Only cache for local player's traits.
         const player = Players.get(GameContext.localPlayerID);
         // Get leader traits.
         const leaderTypeIndex = player.leaderType;
         const leaderType = GameInfo.Leaders.lookup(leaderTypeIndex)?.LeaderType;
         // Get traits for the leader.
-        for (const e of GameInfo.LeaderTraits) {
-            if (e.LeaderType == leaderType) {
-                this.leaderTraits.push(e.TraitType);
-            }
-        }
+        this.leaderTraits = new Set(
+            GameInfo.LeaderTraits
+                .filter(e => e.LeaderType == leaderType)
+                .map(e => e.TraitType)
+        );
         // Get civilization traits.
         const civilizationTypeIndex = player.civilizationType;
         const civilizationType = GameInfo.Civilizations.lookup(civilizationTypeIndex)?.CivilizationType;
         // Get traits for the civilization.
-        for (const e of GameInfo.CivilizationTraits) {
-            if (e.CivilizationType == civilizationType) {
-                this.civilizationTraits.push(e.TraitType);
-            }
-        }
+        this.civilizationTraits = new Set(
+            GameInfo.CivilizationTraits
+                .filter(e => e.CivilizationType == civilizationType)
+                .map(e => e.TraitType)
+        );
         // Get modifiers for all traits.
-        for (const e of GameInfo.TraitModifiers) {
-            if (this.leaderTraits.includes(e.TraitType) || this.civilizationTraits.includes(e.TraitType)) {
-                this.modifiers.push(e.ModifierId);
-            }
+        this.modifiers = new Set(
+            GameInfo.TraitModifiers
+            .filter(e =>
+                this.leaderTraits.has(e.TraitType) ||
+                this.civilizationTraits.has(e.TraitType))
+            .map(e => e.ModifierId)
+        );
+        // Get syncretism choice.
+        this.syncreticChoice = player.Identity.getSyncreticChoiceType();
+        if (this.syncreticChoice != SyncreticChoiceTypes.NO_SYNCRETIC_CHOICE) {
+            const syncreticCivType = player.Identity.getSyncreticCivType();
+            const civ = GameInfo.Civilizations.lookup(syncreticCivType);
+            this.syncreticTraits = new Set(
+                GameInfo.CivilizationTraits
+                .filter(e => e.CivilizationType == civ.CivilizationType)
+                .map(e => e.TraitType)
+            );
         }
     }
     isModifierActive(modifierId) {
-        return this.modifiers.includes(modifierId);
+        return this.modifiers.has(modifierId);
     }
     isTraitActive(traitType) {
-        return this.leaderTraits.includes(traitType) || this.civilizationTraits.includes(traitType);
+        return this.leaderTraits.has(traitType) || this.civilizationTraits.has(traitType);
+    }
+    isSyncreticChoiceActive(traitType, choiceType) {
+        return this.syncreticChoice == choiceType && this.syncreticTraits.has(traitType);
     }
 }
 

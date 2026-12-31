@@ -96,12 +96,13 @@ class MapTackYieldSingleton {
         return bonusYields;
     }
     getAdjacencyYields(x, y, type) {
+        const plotDetails = MapTackUtils.getRealizedPlotDetails(x, y);
         const adjacencyYields = [];
         const adjacencies = [...(this.constructibleAdjacencies[type] || []), ...this.getWildcardAdjacency(x, y, type)];
         let adjacentPlotDetails;
         for (const adjacency of adjacencies) {
             if (adjacency.requiresActivation) {
-                if (!MapTackModifier.isAdjacencyUnlocked(adjacency.id)) {
+                if (!MapTackModifier.isAdjacencyUnlocked(adjacency.id, { plotDetails })) {
                     continue;
                 }
             }
@@ -359,8 +360,14 @@ class MapTackYieldSingleton {
         return this.getAdjacentYieldsHelper(adjacencyDef, adjacentPlotDetails, filterFunction, name, "LOC_DMT_YIELD_FROM_ADJACENT_CONSTRUCTIBLE_TAG");
     }
     getAdjacentDistrictYields(adjacencyDef, adjacentPlotDetails) {
-        const filterFunction = e => e?.details?.district == adjacencyDef.AdjacentDistrict;
-        const name = GameInfo.Districts.lookup(adjacencyDef.AdjacentDistrict)?.Name;
+        const adjacentDistrictType = adjacencyDef.AdjacentDistrict;
+        const adjacentDistrictSet = new Set([adjacentDistrictType]);
+        if (adjacentDistrictType == "DISTRICT_URBAN") {
+            // DISTRICT_URBAN also matches city centers
+            adjacentDistrictSet.add("DISTRICT_CITY_CENTER");
+        }
+        const filterFunction = e => adjacentDistrictSet.has(e?.details?.district);
+        const name = GameInfo.Districts.lookup(adjacentDistrictType)?.Name;
         return this.getAdjacentYieldsHelper(adjacencyDef, adjacentPlotDetails, filterFunction, name);
     }
     getAdjacentQuarterYields(adjacencyDef, adjacentPlotDetails) {

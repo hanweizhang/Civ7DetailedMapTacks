@@ -63,6 +63,26 @@ class ModifierRequirementSingleton {
         // Skip certain requirement type check.
         const requirementType = GameInfo.Requirements.lookup(requirementId)?.RequirementType;
         switch (requirementType) {
+            case "REQUIREMENT_CITY_BUILT_CONSTRUCTIBLE_TYPE": {
+                const reqArgs = this.requirementArguments[requirementId];
+                const reqConstructibleType = reqArgs?.find(arg => arg.name == "ConstructibleType")?.value;
+                const plotIndexes = args?.plotDetails?.city?.getPurchasedPlots();
+                if (!plotIndexes) return false;
+                const plots = plotIndexes.map(p => GameplayMap.getLocationFromIndex(p));
+                for (const { x, y } of plots) {
+                    const validMapTacks = MapTackUtils.getValidMapTacks(x, y);
+                    if (validMapTacks.find(t => t.type == reqConstructibleType)) {
+                        return true;
+                    }
+                }
+                for (const { x, y } of plots) {
+                    const constructibles = MapTackUtils.getConstructiblesAtPlot(x, y);
+                    if (constructibles.find(c => c.type == reqConstructibleType)) {
+                        return true;
+                    }
+                }
+                return false;
+            }
             case "REQUIREMENT_WONDER_IS_ACTIVE": {
                 const reqArgs = this.requirementArguments[requirementId];
                 const reqConstructibleType = reqArgs?.find(arg => arg.name == "ConstructibleType")?.value;

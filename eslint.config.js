@@ -11,6 +11,7 @@ export default [
                 {
                     "varsIgnorePattern": "^_",
                     "argsIgnorePattern": "^_",
+                    "caughtErrorsIgnorePattern": "^_",
                 }
             ],
             "no-undef": "error",
@@ -22,6 +23,7 @@ export default [
             globals: {
                 ...globals.browser,
                 Camera: "readonly",
+                Cities: "readonly",
                 Color: "readonly",
                 Component: "readonly",
                 Configuration: "readonly",
@@ -42,6 +44,7 @@ export default [
                 Input: "readonly",
                 InputActionStatuses: "readonly",
                 InputContext: "readonly",
+                InputNavigationAction: "readonly",
                 Loading: "readonly",
                 Locale: "readonly",
                 MapConstructibles: "readonly",
@@ -51,6 +54,7 @@ export default [
                 ResourceTypes: "readonly",
                 RevealedStates: "readonly",
                 RiverTypes: "readonly",
+                SyncreticChoiceTypes: "readonly",
                 UI: "readonly",
                 UIHTMLCursorTypes: "readonly",
                 Units: "readonly",
