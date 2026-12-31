@@ -62,7 +62,7 @@ class MapTackGenericsSingleton {
         // Generic buildings for each yield type.
         this.genericMapTacks.set("DMT_BUILDING_FOOD", {
             type: "DMT_BUILDING_FOOD",
-            icon: `url("fs://game/detailed-map-tacks/texture/dmt-building-food.png")`,
+            icon: `url(detailed-map-tacks/texture/dmt-building-food.png)`,
             name: "LOC_DMT_BUILDING_FOOD",
             classType: ConstructibleClassType.BUILDING,
             tags: ["AGELESS", "FOOD"],
@@ -70,7 +70,7 @@ class MapTackGenericsSingleton {
         });
         this.genericMapTacks.set("DMT_BUILDING_PRODUCTION", {
             type: "DMT_BUILDING_PRODUCTION",
-            icon: `url("fs://game/detailed-map-tacks/texture/dmt-building-production.png")`,
+            icon: `url(detailed-map-tacks/texture/dmt-building-production.png)`,
             name: "LOC_DMT_BUILDING_PRODUCTION",
             classType: ConstructibleClassType.BUILDING,
             tags: ["AGELESS", "PRODUCTION"],
@@ -78,7 +78,7 @@ class MapTackGenericsSingleton {
         });
         this.genericMapTacks.set("DMT_BUILDING_GOLD", {
             type: "DMT_BUILDING_GOLD",
-            icon: `url("fs://game/detailed-map-tacks/texture/dmt-building-gold.png")`,
+            icon: `url(detailed-map-tacks/texture/dmt-building-gold.png)`,
             name: "LOC_DMT_BUILDING_GOLD",
             classType: ConstructibleClassType.BUILDING,
             tags: ["AGELESS", "GOLD"],
@@ -86,7 +86,7 @@ class MapTackGenericsSingleton {
         });
         this.genericMapTacks.set("DMT_BUILDING_SCIENCE", {
             type: "DMT_BUILDING_SCIENCE",
-            icon: `url("fs://game/detailed-map-tacks/texture/dmt-building-science.png")`,
+            icon: `url(detailed-map-tacks/texture/dmt-building-science.png)`,
             name: "LOC_DMT_BUILDING_SCIENCE",
             classType: ConstructibleClassType.BUILDING,
             tags: ["AGELESS", "SCIENCE"],
@@ -94,7 +94,7 @@ class MapTackGenericsSingleton {
         });
         this.genericMapTacks.set("DMT_BUILDING_CULTURE", {
             type: "DMT_BUILDING_CULTURE",
-            icon: `url("fs://game/detailed-map-tacks/texture/dmt-building-culture.png")`,
+            icon: `url(detailed-map-tacks/texture/dmt-building-culture.png)`,
             name: "LOC_DMT_BUILDING_CULTURE",
             classType: ConstructibleClassType.BUILDING,
             tags: ["AGELESS", "CULTURE"],
@@ -102,7 +102,7 @@ class MapTackGenericsSingleton {
         });
         this.genericMapTacks.set("DMT_BUILDING_HAPPINESS", {
             type: "DMT_BUILDING_HAPPINESS",
-            icon: `url("fs://game/detailed-map-tacks/texture/dmt-building-happiness.png")`,
+            icon: `url(detailed-map-tacks/texture/dmt-building-happiness.png)`,
             name: "LOC_DMT_BUILDING_HAPPINESS",
             classType: ConstructibleClassType.BUILDING,
             tags: ["AGELESS", "HAPPINESS"],
@@ -110,7 +110,7 @@ class MapTackGenericsSingleton {
         });
         this.genericMapTacks.set("DMT_BUILDING_DIPLOMACY", {
             type: "DMT_BUILDING_DIPLOMACY",
-            icon: `url("fs://game/detailed-map-tacks/texture/dmt-building-diplomacy.png")`,
+            icon: `url(detailed-map-tacks/texture/dmt-building-diplomacy.png)`,
             name: "LOC_DMT_BUILDING_DIPLOMACY",
             classType: ConstructibleClassType.BUILDING,
             tags: ["AGELESS", "DIPLOMACY"],
@@ -118,7 +118,7 @@ class MapTackGenericsSingleton {
         });
         this.genericMapTacks.set("BUILDING_CITY_HALL", { // Reuse city hall type to be able to apply its yields
             type: "BUILDING_CITY_HALL",
-            icon: `url(fs://game/city_centerpin.png)`,
+            icon: `url(blp:city_centerpin)`,
             name: "LOC_DISTRICT_CITY_CENTER_NAME",
             classType: ConstructibleClassType.BUILDING,
             tags: ["AGELESS"],
@@ -126,15 +126,23 @@ class MapTackGenericsSingleton {
         });
         this.genericMapTacks.set("DMT_BUILDING_UNIQUE_QUARTER", {
             type: "DMT_BUILDING_UNIQUE_QUARTER",
-            icon: `url(fs://game/city_uniquequarter.png)`,
+            icon: `url(blp:city_uniquequarter)`,
             name: "LOC_UI_PRODUCTION_UNIQUE_QUARTER",
             classType: ConstructibleClassType.BUILDING,
             tags: ["AGELESS", "FULL_TILE"],
             adjacencyIds: []
         });
+        this.genericMapTacks.set("DMT_BUILDING_WAREHOUSE", {
+            type: "DMT_BUILDING_WAREHOUSE",
+            icon: `url(detailed-map-tacks/texture/dmt-building-warehouse.png)`,
+            name: "LOC_TAG_WAREHOUSE",
+            classType: ConstructibleClassType.BUILDING,
+            tags: ["AGELESS", "WAREHOUSE"],
+            adjacencyIds: []
+        });
         this.genericMapTacks.set("DMT_BUILDING", {
             type: "DMT_BUILDING",
-            icon: `url(fs://game/city_buildingslist.png)`,
+            icon: `url(blp:city_buildingslist)`,
             name: "LOC_CONSTRUCTIBLE_CLASS_NAME_BUILDING",
             classType: ConstructibleClassType.BUILDING,
             tags: ["AGELESS"],
@@ -142,7 +150,7 @@ class MapTackGenericsSingleton {
         });
         this.genericMapTacks.set("DMT_WONDER", {
             type: "DMT_WONDER",
-            icon: `url(fs://game/city_wonderslist.png)`,
+            icon: `url(blp:city_wonderslist)`,
             name: "LOC_CONSTRUCTIBLE_CLASS_NAME_WONDER",
             classType: ConstructibleClassType.WONDER,
             tags: [],
@@ -150,7 +158,7 @@ class MapTackGenericsSingleton {
         });
         this.genericMapTacks.set("DMT_IMPROVEMENT", {
             type: "DMT_IMPROVEMENT",
-            icon: `url(fs://game/city_improvementslist.png)`,
+            icon: `url(blp:city_improvementslist)`,
             name: "LOC_CONSTRUCTIBLE_CLASS_NAME_IMPROVEMENT",
             classType: ConstructibleClassType.IMPROVEMENT,
             tags: [],
@@ -181,6 +189,9 @@ class MapTackGenericsSingleton {
                 }
             }
         }
+        // Generic warehouse tack (all ages included).
+        this.matchingCache["DMT_BUILDING_WAREHOUSE"] =
+            GameInfo.TypeTags.filter(e => e.Tag == "WAREHOUSE").map(e => e.Type);
     }
     isGenericMapTack(type) {
         return this.genericMapTacks.has(type);
@@ -264,20 +275,18 @@ class MapTackGenericsSingleton {
         if (genericMapTack) {
             if (MapTackGenerics.isGenericUniqueQuarter(type)) {
                 found = new Set(this.getMatchingConstructibles(type));
-            } else {
+            } else if (CLASS_WIDE_FULFILLMENT.has(type)) {
                 const wantedClass = CLASS_WIDE_FULFILLMENT.get(type);
-                if (wantedClass) {
-                    const age = GameInfo.Ages.lookup(Game.age)?.AgeType;
-                    for (const e of GameInfo.Constructibles) {
-                        if (e.ConstructibleClass == wantedClass && (!e.Age || e.Age == age)) {
-                            found.add(e.ConstructibleType);
-                        }
+                const age = GameInfo.Ages.lookup(Game.age)?.AgeType;
+                for (const e of GameInfo.Constructibles) {
+                    if (e.ConstructibleClass == wantedClass && (!e.Age || e.Age == age)) {
+                        found.add(e.ConstructibleType);
                     }
-                } else {
-                    found = new Set(this.matchingCache[type] || []);
-                    if (found.size == 0) {
-                        found = new Set(this.yieldPayingConstructibles(type));
-                    }
+                }
+            } else {
+                found = new Set(this.matchingCache[type] || []);
+                if (found.size == 0) {
+                    found = new Set(this.yieldPayingConstructibles(type));
                 }
             }
         }

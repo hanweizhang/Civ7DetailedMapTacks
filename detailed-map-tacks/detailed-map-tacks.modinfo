@@ -40,6 +40,7 @@
                     <Item>texture/dmt-building-happiness.png</Item>
                     <Item>texture/dmt-building-production.png</Item>
                     <Item>texture/dmt-building-science.png</Item>
+                    <Item>texture/dmt-building-warehouse.png</Item>
                     <Item>texture/dmt-invalid-icon.png</Item>
                     <Item>texture/dmt-map-tack.png</Item>
                     <Item>ui/map-tack-chooser/dmt-map-tack-chooser.css</Item>
